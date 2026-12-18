@@ -85,3 +85,10 @@ Current automated coverage focuses on the BFF:
 - organiser aggregation when both dependencies are healthy
 - partial failure when Attendance returns 503
 - unauthorized access without a Bearer token
+
+
+Latency test
+
+```bash
+dotnet test EventApp.sln --filter "FullyQualifiedName~LatencyComparisonTests" --logger "console;verbosity=detailed"
+```
