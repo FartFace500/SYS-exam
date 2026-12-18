@@ -1,0 +1,17 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+
+## OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+## Local secrets (keep demo keys out of real deployments)
+*.pfx
+appsettings.*.local.json

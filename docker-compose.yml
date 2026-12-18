@@ -1,0 +1,34 @@
+# From exam/:
+#   docker compose up --build
+services:
+  programme:
+    build:
+      context: .
+      dockerfile: services/programme/Dockerfile
+    ports:
+      - "5101:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+
+  attendance:
+    build:
+      context: .
+      dockerfile: services/attendance/Dockerfile
+    ports:
+      - "5102:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+
+  bff:
+    build:
+      context: .
+      dockerfile: services/bff/Dockerfile
+    ports:
+      - "5100:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Downstream__ProgrammeBaseUrl: http://programme:8080
+      Downstream__AttendanceBaseUrl: http://attendance:8080
+    depends_on:
+      - programme
+      - attendance
